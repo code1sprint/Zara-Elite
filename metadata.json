@@ -1,0 +1,6 @@
+{
+  "name": "ZARA Elite",
+  "description": "لوکس‌ترین فروشگاه لباس آنلاین با الهام از کالکشن‌های زارا و طراحی‌های مدرن و مینیمال",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Vazirmatn:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap');
+
+@theme {
+  --font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Georgia", serif;
+  --font-mono: "Space Grotesk", "JetBrains Mono", monospace;
+
+  /* Custom Premium Nude Color Palette */
+  --color-nude-base: #FAF6F0;       /* Soft light warm ivory canvas */
+  --color-nude-panel: #F5EFEB;      /* Neutral sandy panel background */
+  --color-nude-card: #FFFFFF;       /* Pristine white fashion cards */
+  --color-nude-border: #E8DFD5;     /* Soft luxury natural clay borders */
+  --color-nude-dark: #231911;       /* Deep roasted coffee/charcoal font */
+  --color-nude-muted: #6E5C4E;     /* Soft warm earth-gray muted text */
+  --color-nude-accent: #A4856E;    /* Sahara desert tan/leather tone */
+  --color-nude-accent-light: #F2EBE5; /* Light creamy sand accent base */
+  --color-nude-hover: #423225;     /* Deep terracotta / coffee shade on interactions */
+}
+
+/* Elegant scrollbar styling conforming to Nude theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #A4856E60;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A4856E;
+}
+
+/* Fluid selection color */
+::selection {
+  background: rgba(164, 133, 110, 0.25);
+  color: #231911;
+}
+
