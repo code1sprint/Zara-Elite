@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, ArrowRight, Eye, Camera, Quote, X, Calendar, MapPin } from 'lucide-react';
 import { collections } from '../mockData';
-import { getImage } from '../assets/images';
+import { galleryImages } from '../assets/images';
 
 interface GalleriesPageProps {
   onBrowseCategory: (cat: 'men' | 'women' | 'kids' | 'accessories') => void;
@@ -19,8 +19,8 @@ export default function GalleriesPage({ onBrowseCategory }: GalleriesPageProps) 
       description: 'یک مطالعه همه‌جانبه تجسمی روی بافت‌های خاکی، ترمه‌های شنی و پشم شتری سنگین. کمال شکلاتی الیت به زبان الیاف ناب.',
       designer: 'آتلیه طراحی میلان زارا',
       quote: 'خطوط ساده و رنگ‌های خنثی، قوی‌ترین ابزار بیان اصالت در مد معاصر هستند.',
-      mainImage: getImage(2),
-      secondaryImage: getImage(3),
+      mainImage: galleryImages.ed1.main,
+      secondaryImage: galleryImages.ed1.secondary,
       category: 'women' as const
     },
     {
@@ -30,8 +30,8 @@ export default function GalleriesPage({ onBrowseCategory }: GalleriesPageProps) 
       description: 'کشف هندسه در پشت یقه‌های گسترده بارانی‌ها و پالتوهای دبل برست. الهام گرفته از کارهای کلاسیک دهه ۷۰ ساخت بریتانیا.',
       designer: 'استادکار خیاط - لورنزو ونتی',
       quote: 'وقتی پشت یک کت را اتو می‌کشم، به انحنای آوانگارد حرکت بدن خریدار در باد می‌اندیشم.',
-      mainImage: getImage(1),
-      secondaryImage: getImage(2),
+      mainImage: galleryImages.ed2.main,
+      secondaryImage: galleryImages.ed2.secondary,
       category: 'men' as const
     },
     {
@@ -41,8 +41,8 @@ export default function GalleriesPage({ onBrowseCategory }: GalleriesPageProps) 
       description: 'روایتی لوکس از برخورد چرم گرین بوفالو با فلزات صیقل داده شده و قفل‌های اختصاصی آبکاری طلا در کیف‌های دوشی.',
       designer: 'طراح کفش و چرم - ماریان رز',
       quote: 'یک استایل مجلل، از کیف و کفش آغاز می‌شود و البسه صرفاً قاب ثانویه‌ای بر آن هستند.',
-      mainImage: getImage(1),
-      secondaryImage: getImage(0),
+      mainImage: galleryImages.ed3.main,
+      secondaryImage: galleryImages.ed3.secondary,
       category: 'accessories' as const
     }
   ];

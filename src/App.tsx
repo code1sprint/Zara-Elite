@@ -23,6 +23,7 @@ import Lookbook from './components/Lookbook';
 import ProductCard from './components/ProductCard';
 import QuickViewModal from './components/QuickViewModal';
 import CartDrawer from './components/CartDrawer';
+import { useSmoothScroll } from './components/SmoothScrollProvider';
 
 import ProductsPage from './components/ProductsPage';
 import ProductDetailPage from './components/ProductDetailPage';
@@ -31,8 +32,10 @@ import ContactPage from './components/ContactPage';
 
 import { products } from './mockData';
 import { Product, CartItem, ColorOption } from './types';
+import { formatPrice } from './utils/formatPrice';
 
 export default function App() {
+  const { scrollTo, stop, start, refresh } = useSmoothScroll();
   const [activePage, setActivePage] = useState<'home' | 'products' | 'galleries' | 'contact' | 'product-detail'>('home');
   const [selectedDetailProduct, setSelectedDetailProduct] = useState<Product | null>(null);
   const [activeCategory, setActiveCategory] = useState<'all' | 'men' | 'women' | 'kids' | 'accessories'>('all');
@@ -112,10 +115,25 @@ export default function App() {
     }
   }, []);
 
+  const scrollToTop = () => scrollTo(0);
+
   const handleExploreClick = () => {
     setActivePage('products');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
+
+  // Pause Lenis while overlays trap focus / body scroll
+  useEffect(() => {
+    const locked = isCartOpen || isWishlistOpen || !!quickViewProduct;
+    if (locked) stop();
+    else start();
+  }, [isCartOpen, isWishlistOpen, quickViewProduct, stop, start]);
+
+  // Recalculate Lenis + ScrollTrigger after page/content swaps
+  useEffect(() => {
+    const id = requestAnimationFrame(() => refresh());
+    return () => cancelAnimationFrame(id);
+  }, [activePage, selectedDetailProduct, refresh]);
 
   // Cart operations
   const handleAddToCart = (product: Product, size: string, color: ColorOption, qty: number) => {
@@ -224,7 +242,7 @@ export default function App() {
         onPageChange={(page) => {
           setActivePage(page);
           setSelectedDetailProduct(null);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToTop();
         }}
       />
 
@@ -460,7 +478,7 @@ export default function App() {
                     onNavigateToDetail={(prod) => {
                       setSelectedDetailProduct(prod);
                       setActivePage('product-detail');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      scrollToTop();
                     }}
                   />
                 ))}
@@ -549,7 +567,7 @@ export default function App() {
           onNavigateToDetail={(product) => {
             setSelectedDetailProduct(product);
             setActivePage('product-detail');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            scrollToTop();
           }}
         />
       )}
@@ -560,7 +578,7 @@ export default function App() {
           product={selectedDetailProduct || products[0]}
           onBack={() => {
             setActivePage('products');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            scrollToTop();
           }}
           onAddToCart={handleAddToCart}
           onToggleWishlist={toggleWishlist}
@@ -574,7 +592,7 @@ export default function App() {
           onBrowseCategory={(cat) => {
             setActiveCategory(cat);
             setActivePage('products');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            scrollToTop();
           }}
         />
       )}
@@ -678,7 +696,7 @@ export default function App() {
  
             <button
               onClick={() => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                scrollToTop();
               }}
               className="p-2.5 rounded-full bg-[#2D241C] border border-nude-border/10 text-neutral-300 hover:text-white transition cursor-pointer"
               title="برگشت به ابتدای بالا"
@@ -749,7 +767,7 @@ export default function App() {
                     <p className="text-nude-muted text-xs font-light">هنوز لباسی به لیست پیوند علاقه‌مندی‌ها متصل نگردیده است.</p>
                   </div>
                 ) : (
-                  <div className="space-y-4 max-h-[70vh] overflow-y-auto">
+                  <div className="space-y-4 max-h-[70vh] overflow-y-auto" data-lenis-prevent>
                     {wishlist.map((item) => (
                       <div
                         key={item.id}
@@ -761,8 +779,9 @@ export default function App() {
                         
                         <div className="flex-grow space-y-1">
                           <h4 className="text-xs font-bold text-nude-dark line-clamp-1">{item.name}</h4>
-                          <p className="text-rose-700 text-[11px] font-bold font-mono">
-                            {(item.discountPrice || item.price).toLocaleString('fa-IR')} تومان
+                          <p className="text-rose-700 text-[11px] font-bold font-price">
+                            {formatPrice(item.discountPrice || item.price)}{' '}
+                            <span className="font-sans tracking-normal font-semibold">تومان</span>
                           </p>
                           <button
                             onClick={() => {

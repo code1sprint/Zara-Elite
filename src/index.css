@@ -1,9 +1,20 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Vazirmatn:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap');
+/* Editorial EN fonts only — Vazirmatn is self-hosted below */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap');
+
+/* Local Vazirmatn — variable axis covers 100–900 (static .woff2 kept in assets/fonts) */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./assets/fonts/Vazirmatn-Variable.woff2") format("woff2-variations"),
+       url("./assets/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
-  --font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
+  --font-sans: "Vazirmatn", system-ui, sans-serif;
   --font-serif: "Playfair Display", "Georgia", serif;
   --font-mono: "Space Grotesk", "JetBrains Mono", monospace;
 
@@ -39,5 +50,39 @@
 ::selection {
   background: rgba(164, 133, 110, 0.25);
   color: #231911;
+}
+
+/* Catalog prices — modern English / Latin numerals (Space Grotesk) */
+.font-price {
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.03em;
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+}
+
+/* Lenis smooth scroll — keep native scrollbar themed above */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lenis {
+    scroll-behavior: auto;
+  }
 }
 

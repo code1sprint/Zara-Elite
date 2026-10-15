@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Trash2, ShoppingBag, CreditCard, ShieldCheck, Truck, Sparkles } from 'lucide-react';
 import { CartItem, ColorOption } from '../types';
+import { formatPrice } from '../utils/formatPrice';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -30,10 +31,6 @@ export default function CartDrawer({
   const [postalCode, setPostalCode] = useState('');
   const [shippingMethod, setShippingMethod] = useState<'express' | 'vip'>('express');
   const [trackingNumber, setTrackingNumber] = useState('');
-
-  const formatToman = (amount: number) => {
-    return amount.toLocaleString('fa-IR');
-  };
 
   // Calculations
   const subtotal = cart.reduce((sum, item) => {
@@ -120,7 +117,7 @@ export default function CartDrawer({
             </div>
 
             {/* MAIN DRAWER CONTENT */}
-            <div className="flex-grow overflow-y-auto p-6 scrollbar-thin">
+            <div className="flex-grow overflow-y-auto p-6 scrollbar-thin" data-lenis-prevent>
               
               {/* STEP 1: SHOPPING CART LIST */}
               {step === 'cart' && (
@@ -169,8 +166,9 @@ export default function CartDrawer({
 
                               {/* Price and count triggers */}
                               <div className="flex items-center justify-between pt-2">
-                                <p className="text-rose-700 text-xs sm:text-sm font-semibold font-mono">
-                                  {formatToman(activePrice * item.quantity)} <span className="text-[9px] font-light">تومان</span>
+                                <p className="text-rose-700 text-xs sm:text-sm font-semibold font-price">
+                                  {formatPrice(activePrice * item.quantity)}{' '}
+                                  <span className="text-[9px] font-light font-sans tracking-normal">تومان</span>
                                 </p>
                                 
                                 <div className="flex items-center border border-nude-border rounded bg-nude-base shadow-sm">
@@ -331,7 +329,10 @@ export default function CartDrawer({
 
                     <div className="pt-2 border-t border-nude-border/60 flex justify-between items-center text-sm font-bold text-nude-dark">
                       <span>کل فاکتور پرداخت شده:</span>
-                      <span className="text-rose-700 font-black font-mono">{formatToman(totalCost)} تومان</span>
+                      <span className="text-rose-700 font-black font-price">
+                        {formatPrice(totalCost)}{' '}
+                        <span className="font-sans tracking-normal text-xs font-bold">تومان</span>
+                      </span>
                     </div>
                   </div>
 
@@ -358,7 +359,10 @@ export default function CartDrawer({
                 <div className="space-y-1.5 text-xs text-nude-muted font-sans animate-fadeIn">
                   <div className="flex justify-between">
                     <span>جمع اقلام سبد خرید:</span>
-                    <span className="text-nude-dark font-mono">{formatToman(subtotal)} تومان</span>
+                    <span className="text-nude-dark font-price">
+                      {formatPrice(subtotal)}{' '}
+                      <span className="font-sans tracking-normal">تومان</span>
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span>هزینه بسته‌بندی نفیس و ارسال مودی:</span>
@@ -366,20 +370,28 @@ export default function CartDrawer({
                       {shippingCost === 0 ? (
                         <span className="text-emerald-700 font-bold">رایگان (ویژه زارا)</span>
                       ) : (
-                        <span className="font-mono">{formatToman(shippingCost)} تومان</span>
+                        <span className="font-price">
+                          {formatPrice(shippingCost)}{' '}
+                          <span className="font-sans tracking-normal">تومان</span>
+                        </span>
                       )}
                     </span>
                   </div>
                   {subtotal < 1500000 && (
                     <p className="text-[10px] text-nude-accent text-center mt-1 font-medium">
-                      با افزایش {formatToman(1500000 - subtotal)} تومان دیگر به سبد، ارسال شما رایگان خواهد شد!
+                      با افزایش{' '}
+                      <span className="font-price font-bold">{formatPrice(1500000 - subtotal)}</span>
+                      {' '}تومان دیگر به سبد، ارسال شما رایگان خواهد شد!
                     </p>
                   )}
                 </div>
 
                 <div className="flex justify-between items-center pt-2 border-t border-nude-border/60 text-base font-black text-nude-dark">
                   <span>کل هزینه برآورد نهایی:</span>
-                  <span className="text-rose-700 text-lg font-black font-mono">{formatToman(totalCost)} تومان</span>
+                  <span className="text-rose-700 text-lg font-black font-price">
+                    {formatPrice(totalCost)}{' '}
+                    <span className="font-sans tracking-normal text-xs font-bold">تومان</span>
+                  </span>
                 </div>
 
                 {step === 'cart' && (

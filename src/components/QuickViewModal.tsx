@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Star, ShoppingBag, Check, ShieldCheck, HelpCircle, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product, ColorOption } from '../types';
+import { formatPrice } from '../utils/formatPrice';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -27,9 +28,6 @@ export default function QuickViewModal({
   const [view360FrameIndex, setView360FrameIndex] = useState(0);
   const [is360Mode, setIs360Mode] = useState(false);
 
-  const formatToman = (amount: number) => {
-    return amount.toLocaleString('fa-IR');
-  };
 
   const currentMainImage = is360Mode && product.views360 && product.views360.length > 0
     ? product.views360[view360FrameIndex]
@@ -46,7 +44,7 @@ export default function QuickViewModal({
 
   return (
     <AnimatePresence>
-      <div id="quickview_modal_overlay" className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto rtl text-right">
+      <div id="quickview_modal_overlay" className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto rtl text-right" data-lenis-prevent>
         
         {/* Backdrop glassmorphic cover */}
         <motion.div
@@ -221,18 +219,18 @@ export default function QuickViewModal({
                   <div className="text-left">
                     {product.discountPrice ? (
                       <div className="space-y-1">
-                        <p className="text-rose-700 text-xl sm:text-2xl font-black">
-                          {formatToman(product.discountPrice)}{' '}
-                          <span className="text-xs text-nude-muted font-normal">تومان</span>
+                        <p className="text-rose-700 text-xl sm:text-2xl font-black font-price">
+                          {formatPrice(product.discountPrice)}{' '}
+                          <span className="text-xs text-nude-muted font-normal font-sans tracking-normal">تومان</span>
                         </p>
-                        <p className="text-sm text-nude-muted/65 line-through">
-                          {formatToman(product.price)}
+                        <p className="text-sm text-nude-muted/65 line-through font-price">
+                          {formatPrice(product.price)}
                         </p>
                       </div>
                     ) : (
-                      <p className="text-nude-dark text-xl sm:text-2xl font-black">
-                        {formatToman(product.price)}{' '}
-                        <span className="text-xs text-nude-muted font-normal">تومان</span>
+                      <p className="text-nude-dark text-xl sm:text-2xl font-black font-price">
+                        {formatPrice(product.price)}{' '}
+                        <span className="text-xs text-nude-muted font-normal font-sans tracking-normal">تومان</span>
                       </p>
                     )}
                   </div>

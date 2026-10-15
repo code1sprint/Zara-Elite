@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ShieldCheck, Truck, RefreshCw, PhoneCall, Sparkles } from 'lucide-react';
-import { getImage } from '../assets/images';
+import { heroImages } from '../assets/images';
 
 interface HeroSectionProps {
   onExplore: () => void;
@@ -16,7 +16,7 @@ export default function HeroSection({ onExplore }: HeroSectionProps) {
       title: 'استایل منحصر به فرد برای شما',
       subtitle: 'جدیدترین کالکشن ۲۰۲۶ از برترین طراحان زارا الیت سوئد و ایتالیا',
       description: 'دایره گسترده‌ای از پالتوهای فتر، بارانی‌های کلاسیک و پوشاک ترازِ اول اروپایی دست‌چین شده با بالاترین تراکم دوخت.',
-      image: getImage(0),
+      image: heroImages.autumnMinimal,
       accentColor: 'from-nude-accent/20 to-nude-base',
       tagline: 'ZARA Elite Autumn Minimal',
     },
@@ -25,7 +25,7 @@ export default function HeroSection({ onExplore }: HeroSectionProps) {
       title: 'اصالت کلاسیک، نگرش آوانگارد',
       subtitle: 'کالکشن مردانه تمام پشم برای آنان که فراتر از کمال می‌اندیشند',
       description: 'کت‌های مدرن دبل‌برست و بافت کشمیری بسیار نرم و طبیعی که استایل کاری روزانه شما را دگرگون می‌کنند.',
-      image: getImage(1),
+      image: heroImages.eliteTailoring,
       accentColor: 'from-nude-accent/20 to-nude-base',
       tagline: 'Elite Tailoring Series',
     },
@@ -34,7 +34,7 @@ export default function HeroSection({ onExplore }: HeroSectionProps) {
       title: 'شکوهِ مطلق در سادگی مینیمال',
       subtitle: 'پیشنهادات اختصاصی زنانه کلوگ، الیو جکتز و لاین نچرال سیلک',
       description: 'ابریشم خالص و لنین طبیعی بلژیکی، رنگ‌های ماتِ خنثی همراه با سایه‌های جادویی تبلور وقار شما در هر انجمن.',
-      image: getImage(2),
+      image: heroImages.silkMinimal,
       accentColor: 'from-nude-accent/20 to-nude-base',
       tagline: 'Luxe Accoutrements',
     }

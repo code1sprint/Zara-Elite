@@ -1,5 +1,5 @@
 import { Product, Collection } from './types';
-import { getImage } from './assets/images';
+import { productImages, collectionImages } from './assets/images';
 
 // Let's define the products list
 export const products: Product[] = [
@@ -11,17 +11,8 @@ export const products: Product[] = [
     price: 3850000,
     discountPrice: 3200000,
     category: 'women',
-    images: [
-      getImage(0),
-      getImage(1),
-      getImage(2)
-    ],
-    views360: [
-      getImage(0),
-      getImage(1),
-      getImage(2),
-      getImage(3)
-    ],
+    images: [...productImages.p1.images],
+    views360: [...productImages.p1.views360],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'بژ شنی', value: '#d2b48c' },
@@ -41,16 +32,8 @@ export const products: Product[] = [
     description: 'کت مردانه چهار دکمه با یقه برگردان کشیده و دوخت تمام لوکس ارگونومیک. پارچه صد درصد پشمی ایتالیایی گرم و در عین حال سبک.',
     price: 4950000,
     category: 'men',
-    images: [
-      getImage(1),
-      getImage(2)
-    ],
-    views360: [
-      getImage(1),
-      getImage(2),
-      getImage(0),
-      getImage(1)
-    ],
+    images: [...productImages.p2.images],
+    views360: [...productImages.p2.views360],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'کبوتری تیره', value: '#2c3e50' },
@@ -71,10 +54,7 @@ export const products: Product[] = [
     price: 2600000,
     discountPrice: 2100000,
     category: 'women',
-    images: [
-      getImage(2),
-      getImage(3)
-    ],
+    images: [...productImages.p3.images],
     sizes: ['XS', 'S', 'M', 'L'],
     colors: [
       { name: 'شیری صدفی', value: '#f5f5f0' },
@@ -93,10 +73,7 @@ export const products: Product[] = [
     description: 'یک بافت ظریف و فوق‌العاده نرم با بافت برجسته هندسی سنتی. تولید شده از عالی‌ترین الیاف کشمیر بدون پرزدهی.',
     price: 3400000,
     category: 'men',
-    images: [
-      getImage(3),
-      getImage(1)
-    ],
+    images: [...productImages.p4.images],
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [
       { name: 'کرم نسکافه‌ای', value: '#c2b280' },
@@ -116,10 +93,7 @@ export const products: Product[] = [
     price: 5200000,
     discountPrice: 4700000,
     category: 'accessories',
-    images: [
-      getImage(0),
-      getImage(1)
-    ],
+    images: [...productImages.p5.images],
     sizes: ['تک سایز'],
     colors: [
       { name: 'قهوه‌ای برنزه', value: '#a0522d' },
@@ -138,10 +112,7 @@ export const products: Product[] = [
     description: 'پالتوی زمستانی دو دکمه با یقه برگردان بلیزر طویل و چاک پشت. گرمای مناسب بدون احساس سنگینی اضافی.',
     price: 4600000,
     category: 'women',
-    images: [
-      getImage(3),
-      getImage(2)
-    ],
+    images: [...productImages.p6.images],
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [
       { name: 'شتر مرینوس', value: '#b38b6d' },
@@ -159,9 +130,7 @@ export const products: Product[] = [
     description: 'عینک آفتابی با محافظ هولوگرافیک فرابنفش UV400 و شیشه‌های ضد خش قطبی شده (Polarized). فوق‌العاده ارگونومیک.',
     price: 1900000,
     category: 'accessories',
-    images: [
-      getImage(3)
-    ],
+    images: [...productImages.p7.images],
     sizes: ['بدون سایز'],
     colors: [
       { name: 'طلایی/قهوه‌ای', value: '#d4af37' },
@@ -180,9 +149,7 @@ export const products: Product[] = [
     price: 5800000,
     discountPrice: 4900000,
     category: 'men',
-    images: [
-      getImage(0)
-    ],
+    images: [...productImages.p8.images],
     sizes: ['M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'مشکی مگا', value: '#080808' },
@@ -200,10 +167,7 @@ export const products: Product[] = [
     description: 'پیراهن خنک و ضدحساسیت مناسب کوکان با الیاف ۱۰۰٪ طبیعی پنبه و کتان بدون هیچگونه رنگ شیمیایی مخرب.',
     price: 1100000,
     category: 'kids',
-    images: [
-      getImage(1),
-      getImage(2)
-    ],
+    images: [...productImages.p9.images],
     sizes: ['4-6 سال', '6-8 سال', '8-10 سال'],
     colors: [
       { name: 'آبی آسمانی', value: '#87ceeb' },
@@ -223,9 +187,7 @@ export const products: Product[] = [
     price: 1350000,
     discountPrice: 1150000,
     category: 'kids',
-    images: [
-      getImage(1)
-    ],
+    images: [...productImages.p10.images],
     sizes: ['4-6 سال', '6-8 سال', '8-10 سال'],
     colors: [
       { name: 'صورتی گیلاسی', value: '#e30b5d' },
@@ -243,9 +205,7 @@ export const products: Product[] = [
     description: 'سایز متناسب با راحتی عبور هوا، بسیار شیک با بند شونه قابل تنظیم به همراه گلدوزی دستی روی جیب سینه.',
     price: 1250000,
     category: 'kids',
-    images: [
-      getImage(3)
-    ],
+    images: [...productImages.p11.images],
     sizes: ['3-5 سال', '5-7 سال', '7-9 سال'],
     colors: [
       { name: 'کاهی وحشی', value: '#eedc82' },
@@ -263,9 +223,7 @@ export const products: Product[] = [
     description: 'یکی از تک‌ترین کارهای گالری زارا الیت، نقوش آوانگارد دستی کشیده شده روی مرغوب‌ترین ابریشم چین.',
     price: 2400000,
     category: 'accessories',
-    images: [
-      getImage(0)
-    ],
+    images: [...productImages.p12.images],
     sizes: ['فری سایز'],
     colors: [
       { name: 'ترکیبی ارغوانی/فیروزه', value: '#4b0082' },
@@ -284,9 +242,7 @@ export const products: Product[] = [
     price: 2900000,
     discountPrice: 2450000,
     category: 'women',
-    images: [
-      getImage(1)
-    ],
+    images: [...productImages.p13.images],
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [
       { name: 'کافه‌ لاته', value: '#d0bfa7' },
@@ -305,9 +261,7 @@ export const products: Product[] = [
     description: 'لوفر لوکس فوق‌العاده راحت با کفی تمام چرم ضد تعرق و فرم پاخور استثنایی کاملا همرنگ و ست با البسه خاکی بژ و شتری.',
     price: 3600000,
     category: 'accessories',
-    images: [
-      getImage(2)
-    ],
+    images: [...productImages.p14.images],
     sizes: ['40', '41', '42', '43', '44'],
     colors: [
       { name: 'شکلاتی ختایی', value: '#8b5a2b' },
@@ -325,9 +279,7 @@ export const products: Product[] = [
     description: 'پیراهن خنک گشاد مردانه با الیاف کتان صد درصد طبیعی که فرم ایستایی فوق‌العاده‌ای به بالاتنه می‌دهد.',
     price: 1850000,
     category: 'men',
-    images: [
-      getImage(1)
-    ],
+    images: [...productImages.p15.images],
     sizes: ['M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'سبز کاجی روشن', value: '#2e8b57' },
@@ -345,9 +297,7 @@ export const products: Product[] = [
     description: 'بافت زیبا با کاموای ترک بدون گره افتادن مناسب استایل روزمره خانگی و دیت‌های پاییزه عالی.',
     price: 2150000,
     category: 'women',
-    images: [
-      getImage(2)
-    ],
+    images: [...productImages.p16.images],
     sizes: ['S', 'M', 'L'],
     colors: [
       { name: 'خردلی طلایی', value: '#ffdb58' },
@@ -366,9 +316,7 @@ export const products: Product[] = [
     price: 4300000,
     discountPrice: 3800000,
     category: 'accessories',
-    images: [
-      getImage(3)
-    ],
+    images: [...productImages.p17.images],
     sizes: ['36', '37', '38', '39', '40'],
     colors: [
       { name: 'قهوه‌ای وینتیج', value: '#5c4033' },
@@ -386,9 +334,7 @@ export const products: Product[] = [
     description: 'شلوار کلاسیک با قد کار کات‌شده، ست بی‌نقص برای جلیقه‌ها و کت‌های لوکس تیره رنگ.',
     price: 1950000,
     category: 'men',
-    images: [
-      getImage(0)
-    ],
+    images: [...productImages.p18.images],
     sizes: ['30', '32', '34', '36', '38'],
     colors: [
       { name: 'طوسی تیره ذغالی', value: '#36454f' },
@@ -406,9 +352,7 @@ export const products: Product[] = [
     description: 'کیف دوست‌داشتنی سبک با تصویر گلدوزی‌شده ظریف برای حمل اکسسوری‌ها و لوازم نقاشی کودکان دلبندتان.',
     price: 750000,
     category: 'accessories',
-    images: [
-      getImage(1)
-    ],
+    images: [...productImages.p19.images],
     sizes: ['ک تک سایز'],
     colors: [
       { name: 'کاهی لیمویی', value: '#f4f0db' },
@@ -427,9 +371,7 @@ export const products: Product[] = [
     price: 1250000,
     discountPrice: 950000,
     category: 'kids',
-    images: [
-      getImage(3)
-    ],
+    images: [...productImages.p20.images],
     sizes: ['4-6 سال', '6-8 سال', '8-10 سال'],
     colors: [
       { name: 'آبی جینی سنگ‌شور بلچ', value: '#a0c4de' },
@@ -449,20 +391,20 @@ export const collections: Collection[] = [
     title: 'کالکشن پاییز و زمستان گزیده ۲۰۲۶',
     subtitle: 'انحنای مدرن در تلاقی با فرم‌های اصیل کلاسیک',
     tagline: 'ZARA Elite Autumn Minimal',
-    bannerImage: getImage(2)
+    bannerImage: collectionImages.c1
   },
   {
     id: 'c2',
     title: 'سیلوئت مردانه آوانگارد مدرن شهری',
     subtitle: 'آرامش کشمیر با کت پشمی تمام دست‌دوز ساخت دست استادکاران',
     tagline: 'Elite Tailoring Series',
-    bannerImage: getImage(1)
+    bannerImage: collectionImages.c2
   },
   {
     id: 'c3',
     title: 'اکسسوری‌های دست‌چین گران قیمت فصلی',
     subtitle: 'ست از کالج‌های جیر ممتاز، شال‌های سیلک و کیف چرم طبیعی',
     tagline: 'Luxe Accoutrements',
-    bannerImage: getImage(1)
+    bannerImage: collectionImages.c3
   }
 ];

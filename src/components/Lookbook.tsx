@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowLeft, Quote, Sparkles } from 'lucide-react';
-import { getImage } from '../assets/images';
+import { lookbookImages } from '../assets/images';
 
 export default function Lookbook() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -13,7 +13,7 @@ export default function Lookbook() {
       tag: 'NORDIC URBANITY',
       quote: 'وقار در پالتوهای فتر در تلاقی با کلاه‌های مشکی کلاسیک شکل می‌گیرد.',
       model: 'الیزابت سودربرگ - طراح ارشد زارا اروپا',
-      image: getImage(3),
+      image: lookbookImages.nordic,
       colorTag: 'بژ شنی و پشم طبیعی'
     },
     {
@@ -22,7 +22,7 @@ export default function Lookbook() {
       tag: 'ITALIAN COUTURE',
       quote: 'برش‌های دست‌دوز شانه زارا الیت ساختار فوق‌العاده با ثباتی فراهم می‌کند.',
       model: 'کارلو پیستورینی - خیاط آتلیه میلان زارا',
-      image: getImage(1),
+      image: lookbookImages.italian,
       colorTag: 'سرمه‌ای زغالی با تودوزی سیلک'
     },
     {
@@ -31,7 +31,7 @@ export default function Lookbook() {
       tag: 'PURE SILK SERIES',
       quote: 'سبک‌بالی مطلق و عدم تفاخر، عصاره اصلی تفکر لوکس زرق‌وبرق‌گریز است.',
       model: 'میو شیباتا - مینیمالیست مطرح توکیو',
-      image: getImage(2),
+      image: lookbookImages.silk,
       colorTag: 'شیری صدف ارگانیک'
     },
     {
@@ -40,7 +40,7 @@ export default function Lookbook() {
       tag: 'FLORENTINE FOOTWEAR',
       quote: 'زیره واکس‌خورده و رویه دست‌کوک بوفالو، هر گام را مانا و استوار جلوه خواهد داد.',
       model: 'جولیو بونچی - طراح کفش چرمی آلپ زارا',
-      image: getImage(3),
+      image: lookbookImages.boots,
       colorTag: 'شکلاتی وینتیج'
     }
   ];
@@ -119,6 +119,7 @@ export default function Lookbook() {
         <div
           ref={containerRef}
           className="flex gap-8 overflow-x-auto pb-8 scrollbar-thin scrollbar-thumb-nude-accent/30 scrollbar-track-transparent snap-x"
+          data-lenis-prevent
           style={{ scrollSnapType: 'x mandatory' }}
         >
           {keyLookbooks.map((look) => (

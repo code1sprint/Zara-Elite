@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Eye, Heart, ShoppingBag, Star, Sparkles } from 'lucide-react';
 import { Product } from '../types';
+import { formatPrice } from '../utils/formatPrice';
 
 interface ProductCardProps {
   product: Product;
@@ -20,11 +21,6 @@ export default function ProductCard({
   onNavigateToDetail
 }: ProductCardProps) {
   
-  // Format toman currencies elegantly
-  const formatToman = (amount: number) => {
-    return amount.toLocaleString('fa-IR');
-  };
-
   const getTagColor = (tag: string) => {
     switch (tag) {
       case 'جدید': return 'bg-nude-accent text-[#FAF6F0] border-nude-border';
@@ -191,16 +187,18 @@ export default function ProductCard({
           <div className="flex flex-col items-end">
             {product.discountPrice ? (
               <>
-                <span className="text-rose-700 text-sm sm:text-base font-black font-mono">
-                  {formatToman(product.discountPrice)} <span className="text-[10px] font-light">تومان</span>
+                <span className="text-rose-700 text-sm sm:text-base font-black font-price">
+                  {formatPrice(product.discountPrice)}{' '}
+                  <span className="text-[10px] font-light font-sans tracking-normal">تومان</span>
                 </span>
-                <span className="text-[10px] text-nude-muted line-through font-mono">
-                  {formatToman(product.price)}
+                <span className="text-[10px] text-nude-muted line-through font-price">
+                  {formatPrice(product.price)}
                 </span>
               </>
             ) : (
-              <span className="text-nude-dark text-sm sm:text-base font-black font-mono">
-                {formatToman(product.price)} <span className="text-[11px] font-light text-nude-muted">تومان</span>
+              <span className="text-nude-dark text-sm sm:text-base font-black font-price">
+                {formatPrice(product.price)}{' '}
+                <span className="text-[11px] font-light text-nude-muted font-sans tracking-normal">تومان</span>
               </span>
             )}
           </div>

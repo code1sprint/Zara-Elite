@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Sparkles } from 'lucide-react';
-import { getImage } from '../assets/images';
+import { bentoImages } from '../assets/images';
 
 interface BentoCategoriesProps {
   onSelectCategory: (category: 'men' | 'women' | 'kids' | 'accessories') => void;
@@ -25,7 +25,7 @@ export default function BentoCategories({ onSelectCategory }: BentoCategoriesPro
       title: 'کالکشن زنانـه',
       enTitle: 'WOMEN COLLECTION',
       descr: 'پیراهن‌های حریر، پالتوهای پشمی، بارانی‌های مدرن و استایل‌های خیابانی لوکس.',
-      image: getImage(3),
+      image: bentoImages.women,
       sizeClass: 'md:col-span-2 md:row-span-2 h-[450px] md:h-[620px]',
       btnStyle: 'border-nude-accent/30 text-[#FAF6F0] hover:bg-white/10 hover:border-white/50',
       tag: 'کالکشن برتر',
@@ -35,7 +35,7 @@ export default function BentoCategories({ onSelectCategory }: BentoCategoriesPro
       title: 'کالکشن مردانـه',
       enTitle: 'MEN ATELIER',
       descr: 'کت‌وشلوارهای دست‌دوز، کت‌های پشمی کلاسیک و بافت‌های کشمیر مرغوب.',
-      image: getImage(2),
+      image: bentoImages.men,
       sizeClass: 'md:col-span-1 md:row-span-2 h-[300px] md:h-[620px]',
       btnStyle: 'border-nude-accent/30 text-[#FAF6F0] hover:bg-white/10 hover:border-white/50',
       tag: 'لوکس و جاودان',
@@ -45,7 +45,7 @@ export default function BentoCategories({ onSelectCategory }: BentoCategoriesPro
       title: 'کفش و اکسسوری الیت',
       enTitle: 'FINE COUTURES',
       descr: 'کیف‌های چرم طبیعی سورت دست‌چین، عینک‌های لوکس و لوفرهای متمایز.',
-      image: getImage(1),
+      image: bentoImages.accessories,
       sizeClass: 'md:col-span-1 md:row-span-1 h-[280px]',
       btnStyle: 'border-nude-accent/30 text-[#FAF6F0] hover:bg-white/10 hover:border-white/50',
       tag: 'دست‌ساز',
@@ -55,7 +55,7 @@ export default function BentoCategories({ onSelectCategory }: BentoCategoriesPro
       title: 'کودک دلبند زارا کيدز',
       enTitle: 'ZARA KIDS LINE',
       descr: 'پیراهن‌های نخی و اورال‌های بسیار نرم و ضدحساسیت با رنگ‌های ارگانیک پاستلی.',
-      image: getImage(0),
+      image: bentoImages.kids,
       sizeClass: 'md:col-span-1 md:row-span-1 h-[280px]',
       btnStyle: 'border-nude-accent/30 text-[#FAF6F0] hover:bg-white/10 hover:border-white/50',
       tag: 'طبیعی و ایمن',

@@ -15,6 +15,7 @@ import {
   Grid 
 } from 'lucide-react';
 import { Product, ColorOption } from '../types';
+import { formatPrice } from '../utils/formatPrice';
 
 interface ProductDetailPageProps {
   product: Product;
@@ -59,8 +60,8 @@ export default function ProductDetailPage({
     }, 2800);
   };
 
-  const formattedPrice = (product.price).toLocaleString('fa-IR');
-  const formattedDiscountPrice = product.discountPrice ? (product.discountPrice).toLocaleString('fa-IR') : undefined;
+  const formattedPrice = formatPrice(product.price);
+  const formattedDiscountPrice = product.discountPrice ? formatPrice(product.discountPrice) : undefined;
 
   // Static Mock Reviews matching high jewelry aesthetic
   const mockReviews = [
@@ -260,14 +261,15 @@ export default function ProductDetailPage({
                 
                 {product.discountPrice ? (
                   <div className="space-y-1">
-                    <p className="text-[11px] text-nude-muted font-light line-through font-mono leading-none">
-                      {formattedPrice} تومان
+                    <p className="text-[11px] text-nude-muted font-light line-through font-price leading-none">
+                      {formattedPrice}{' '}
+                      <span className="font-sans tracking-normal">تومان</span>
                     </p>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-2xl sm:text-3xl font-black text-rose-700 font-mono">
+                      <span className="text-2xl sm:text-3xl font-black text-rose-700 font-price">
                         {formattedDiscountPrice}
                       </span>
-                      <span className="text-xs text-rose-700 font-bold">تومان</span>
+                      <span className="text-xs text-rose-700 font-bold font-sans">تومان</span>
                       
                       <span className="mr-auto bg-rose-100 text-rose-800 text-[10px] font-black py-0.5 px-2 rounded-full">
                         تخفیف ویژه الیت
@@ -276,10 +278,10 @@ export default function ProductDetailPage({
                   </div>
                 ) : (
                   <div className="flex items-baseline gap-2">
-                    <span className="text-2xl sm:text-3xl font-black text-[#19130F] font-mono">
+                    <span className="text-2xl sm:text-3xl font-black text-[#19130F] font-price">
                       {formattedPrice}
                     </span>
-                    <span className="text-xs text-nude-dark font-bold">تومان</span>
+                    <span className="text-xs text-nude-dark font-bold font-sans">تومان</span>
                   </div>
                 )}
 
